@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tumbleworks — a physics sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>Tumbleworks</h1>
+    <p class="tagline">Build it. Break it. Build it better.</p>
+  </div>
+  <div id="levels" class="levels"></div>
+</header>
+
+<main class="layout">
+  <section class="stage-wrap">
+    <div id="stage" class="stage">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="goal" class="goal">Free play — build, then wreck it</div>
+    </div>
+    <div id="toolbar" class="toolbar" aria-label="Build tools"></div>
+    <p id="tool-hint" class="hint">Drag to lay a wooden beam</p>
+    <div class="controls">
+      <button id="pause-btn" class="ctl">⏸ Pause</button>
+      <button id="reset-btn" class="ctl">↺ Reset level</button>
+      <button id="clear-btn" class="ctl">✕ Clear</button>
+      <button id="sound-btn" class="ctl">🔊 Sound</button>
+      <label class="slider">Gravity
+        <input id="gravity" type="range" min="0" max="2800" step="50" value="1400">
+        <span id="gravity-val">100%</span>
+      </label>
+      <label class="slider">Wind
+        <input id="wind" type="range" min="-300" max="300" step="10" value="0">
+        <span id="wind-val">0</span>
+      </label>
+    </div>
+    <p id="balls-left" class="balls" style="display:none"></p>
+    <p class="keys">Keys: 1–7 tools · Space pause · R reset · C clear · drag the wrecking ball to swing it</p>
+  </section>
+  <aside class="side">
+    <h2 id="level-name">Free Yard</h2>
+    <p id="level-blurb">An empty yard. Build anything, then wreck it.</p>
+    <h3>How to play</h3>
+    <ul>
+      <li><b>Beam / Plank:</b> drag across the yard to lay one. Ends snap onto nearby joints — that is how structures hold together.</li>
+      <li><b>Crate / Ball:</b> tap to drop one in.</li>
+      <li><b>Rope:</b> drag from a high point to hang one.</li>
+      <li><b>Grab:</b> drag any part around, fling it, swing the wrecking ball.</li>
+      <li><b>Erase:</b> tap a part to take it away.</li>
+      <li>Beams snap when they are strained too far. Heavy hits shake things loose.</li>
+    </ul>
+    <h3>Challenges</h3>
+    <ul>
+      <li><b>Tower Test:</b> reach the star line and hold it 3 seconds.</li>
+      <li><b>Bridge the Gap:</b> span the chasm, roll the cart to the flag.</li>
+      <li><b>Knockdown:</b> six balls, five targets — knock them all down.</li>
+    </ul>
+    <p class="foot">Tumbleworks is an original game. No network, no accounts, no ads — just gravity.</p>
+  </aside>
+</main>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
